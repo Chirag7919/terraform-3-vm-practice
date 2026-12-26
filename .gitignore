@@ -2,3 +2,9 @@
 *.tfstate
 *.tfstate.*
 crash.log
+# Terraform local and sensitive files
+*.tfplan
+tfplan
+*.tfvars
+!example.tfvars
+crash.*.log
