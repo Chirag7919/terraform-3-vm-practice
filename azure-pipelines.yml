@@ -1,0 +1,23 @@
+
+trigger:
+  - master
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+  - script: |
+      terraform version
+    displayName: 'Check Terraform Version'
+
+  - script: |
+      terraform init -backend=false
+    displayName: 'Terraform Init'
+
+  - script: |
+      terraform validate
+    displayName: 'Terraform Validate'
+
+  - script: |
+      terraform plan
+    displayName: 'Terraform Plan'
